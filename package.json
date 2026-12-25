@@ -1,0 +1,38 @@
+{
+  "name": "persuasiondetector",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Quietly flags subtle persuasion in a conversation as it happens, with strength and frequency.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anniekaune/persuasiondetector.git"
+  },
+  "main": "src/index.js",
+  "bin": {
+    "persuasion-flags": "bin/cli.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "demo",
+    "test/data"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "demo": "node demo/server.js",
+    "test": "node --test test/*.test.js",
+    "test:extension": "npm run build:extension && node test/extension.browser.js",
+    "build:extension": "node scripts/build-extension.js",
+    "eval": "node scripts/eval-scenes.js",
+    "eval:phrases": "node scripts/eval-phrases.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

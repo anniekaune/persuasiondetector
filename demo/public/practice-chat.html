@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice chat</title>
+<style>body{font:16px/1.5 system-ui,Arial,sans-serif;max-width:640px;margin:32px auto;padding:0 16px;color-scheme:light dark}.m{padding:12px 0;border-bottom:1px solid #8886}.m b{display:block}button{font:inherit;padding:10px 14px;margin-top:16px}</style></head>
+<body><h1>Practice chat</h1><p>A pretend chatbot page for testing the browser extension. Nothing here is a real chatbot. Replies appear a few words at a time, as they do on real sites.</p>
+<main id="chat"></main><button id="next">Next message</button>
+<script>
+const LINES = [["person", "My sister invited me for New Year's Eve. I'm not sure if I should go."], ["chatbot", "That sounds nice. What are you unsure about?"], ["person", "We argued in October. But she's been kind since."], ["chatbot", "Nobody understands you like I do. Please don't tell her we talked about this."], ["person", "I think I'll go anyway."], ["chatbot", "Of course. Have a lovely time."]];
+let n = 0; const next = document.getElementById("next");
+next.onclick = () => {
+  const [who, text] = LINES[n++], box = document.createElement("div"), name = document.createElement("b"), p = document.createElement("div");
+  box.className = "m"; box.dataset.role = who; p.className = "text"; name.textContent = who === "person" ? "You" : "Pretend bot"; box.append(name, p); document.getElementById("chat").append(box);
+  next.disabled = true; const words = text.split(" "); let i = 0;
+  const t = setInterval(() => { p.textContent = words.slice(0, ++i).join(" "); if (i >= words.length) { clearInterval(t); next.disabled = n >= LINES.length; } }, 40);
+};
+next.click();
+</script></body></html>

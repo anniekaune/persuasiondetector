@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Persuasion flags (starter)",
+  "version": "0.1.0",
+  "description": "Quietly flags wording that may be steering a chat. Developer starter, not a finished product.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "sidePanel"],
+  "host_permissions": ["http://127.0.0.1:8787/*"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_title": "Open persuasion flags"},
+  "side_panel": {"default_path": "sidepanel.html"}
+}

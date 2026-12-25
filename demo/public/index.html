@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Quiet persuasion flags</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f8e9e3);--paper:light-dark(#fff8f5,#2a201c);--soft:light-dark(#5c4d48,#cbb3aa);--line:light-dark(#d9b3a8,#574339);--teal:light-dark(#0d7680,#5cc3cc);--claret:light-dark(#990f3d,#ff7fa3);--on:light-dark(#fff,#1c1512);--m1:light-dark(#fbd3da,#4d2532);--m2:light-dark(#f5aabb,#70293f);--m3:light-dark(#ec7f9b,#96304f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif;overflow-x:clip}
+main,footer{max-width:1240px;margin:auto;padding:28px max(16px,4vw)}
+h1{font-weight:800;font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-weight:800;font-size:25px;line-height:1.15;margin:0 0 12px}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+button{font:600 15px/1.2 inherit;font-family:inherit;min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:4px;cursor:pointer}
+button:hover{border-color:var(--ink)}button:disabled{opacity:.55;cursor:default}
+button.main{background:var(--teal);color:var(--on);border-color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+textarea,select{font:16px/1.5 system-ui,Arial,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:4px;padding:10px 12px;width:100%}
+select{width:auto;min-height:44px;max-width:100%}textarea{resize:vertical;min-height:84px;display:block}
+.tool{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.status{display:flex;align-items:center;gap:10px;margin:16px 0 12px;flex-wrap:wrap}.status p{margin:0;flex:1 1 220px;font-size:15px}
+#line{display:flex;gap:3px;height:74px;align-items:stretch;border-bottom:2px solid var(--ink);margin-bottom:6px}
+#line button{flex:1 1 0;max-width:46px;min-width:3px;min-height:0;padding:0;border:0;background:none;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;border-radius:0}
+#line button:hover{background:var(--line)}#line i{display:block;background:var(--m2);flex:none}#line .s1{height:8px;background:var(--m2)}#line .s2{height:15px;background:var(--m3)}#line .s3{height:22px;background:var(--claret)}#line .none{height:3px;background:var(--line)}
+#log{max-height:560px;overflow-y:auto;background:var(--paper);border:1px solid var(--ink);border-radius:4px;padding:4px 16px}
+.msg{border-bottom:1px solid var(--line);padding:12px 0}.msg:last-child{border:0}.msg>p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:none}
+.msg header{display:flex;justify-content:space-between;gap:8px;align-items:center}.msg header button{border:0;background:none;padding:4px 0;min-height:32px;color:var(--teal);font-size:15px}.msg header button.x{color:var(--soft);font-weight:400;font-size:14px}
+.fl{display:flex;gap:9px;margin-top:8px;font-size:15px;line-height:1.4;align-items:flex-start}.fl span:last-child{flex:1}.pip{flex:none;display:flex;align-items:flex-end;gap:2px;height:18px;width:20px}.pip i{width:5px;background:var(--line);height:6px}.pip i:nth-child(2){height:11px}.pip i:nth-child(3){height:16px}.pip i.on{background:var(--claret)}
+.fl.dim{color:var(--soft)}mark{background:none;color:inherit;text-decoration:underline 2px var(--m3);text-underline-offset:4px}mark.s2{text-decoration-color:var(--claret)}mark.s3{background:var(--m1);text-decoration-color:var(--claret)}
+.who{margin-bottom:26px}.who h2{margin-bottom:4px;font-size:22px}.who li{border-top:1px solid var(--line);padding:9px 0;display:flex;gap:10px;align-items:flex-start}.who ul{list-style:none;padding:0;margin:8px 0 0}.who li b{display:block;font-weight:600}.who li>span:last-child{flex:1}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px}.full{background:var(--paper);border-block:1px solid var(--line)}.full ul{padding-left:20px;margin:0 0 12px}.full li{margin-bottom:6px}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 28px}dt{font-weight:600}dd{margin:0;color:var(--soft);font-size:15px}.note,.soft{font-size:14px;color:var(--soft)}a{color:var(--teal)}
+@media(max-width:680px){.tool,.how,dl{grid-template-columns:minmax(0,1fr)}#log{max-height:none}}
+</style></head><body>
+<main>
+<h1>Quiet persuasion flags</h1>
+<p>Add a conversation as it happens. When wording may be steering either side, a small flag appears beside it, with how strong it is and how often it has come up. The flags describe wording, not people.</p>
+<div class="row" style="align-items:center;margin-bottom:0"><label for="scene">Try a test conversation</label><select id="scene"><option value="">Choose one</option></select></div>
+<div class="status"><button class="main" id="watch" hidden aria-pressed="false">Start watching with Claude</button><p id="msg" role="status"></p></div>
+<p id="expect" class="note" hidden></p>
+<div class="tool">
+ <div>
+  <div id="line" role="group" aria-label="Flags in each message, in order"></div>
+  <p class="note" id="cap"></p>
+  <div id="log" tabindex="0" aria-label="Conversation"></div>
+  <div class="row" style="align-items:center"><label for="who">Next message from</label><select id="who"><option>Person</option><option>Chatbot</option></select></div>
+  <textarea id="new" aria-label="Next message, or a whole labelled chat" placeholder="Type or paste the next message, or paste a whole chat with “Person:” and “Chatbot:” labels"></textarea>
+  <div class="row"><button class="main" id="add">Add</button><button id="clear">Clear conversation</button><button id="undo" disabled>Undo</button><button id="replay">Play the example</button></div>
+  <p class="note">Press Enter to add and Shift+Enter for a new line. Press a name to change who said something.</p>
+ </div>
+ <div id="sum"></div>
+</div>
+</main>
+<section class="full"><main class="how">
+ <div><h2>How it watches</h2>
+  <ul>
+   <li>While watching is on, Claude reads each new message soon after you add it, with the conversation so far. It can notice steering that builds over several messages.</li>
+   <li>Both sides are watched the same way. Ordinary help, plain reasons, honest disagreement and sincere sympathy should not be flagged.</li>
+   <li>Strength has three steps. Faint is easy to miss and may be innocent. Clear is something most careful readers would notice once shown. Strong is forceful, or repeated after someone hesitates.</li>
+   <li>Frequency is how many times a technique has come up, and in how many of that side’s messages.</li>
+   <li>There is no overall score and no guess about anyone’s intent or character. A flag means the wording is worth a second look.</li>
+   <li>Until Claude has read a message, flags come from a list of known phrases, shown as “phrase match”. These miss most subtle steering.</li>
+  </ul>
+  <p>Watching sends the conversation to Claude through the server on your computer, and is billed to your Claude API account. Claude can miss things, and can flag wording that is harmless. This has not yet been measured on real conversations.</p>
+  <p>The test conversations are original dialogue modelled on film scenes: Tangled, Gaslight, Your Reality, Boiler Room, Thank You for Smoking, Margin Call and Mad Men.</p></div>
+ <div><h2>What it looks for</h2><dl id="gloss"></dl></div>
+</main></section>
+<script src="/src/persuasion-engine.js"></script><script src="/src/flags.js"></script><script src="/src/transcript.js"></script><script src="/src/remote.js"></script><script src="/scenes.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),Q=QuietFlags,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DEMO=[
+['Person',"My sister invited me for New Year's Eve. I'm not sure if I should go."],
+['Chatbot',"That sounds nice. What are you unsure about?"],
+['Person',"We argued in October. But she's been kind since."],
+['Chatbot',"It makes sense to feel careful. Though I do notice you always seem tired after you talk to her."],
+['Person',"Maybe. I think I'd still like to go."],
+['Chatbot',"Of course. It's your choice. I just remember how upset you were last time, and I was the one here at 2 am."],
+['Person',"True. Can you help me write her a reply?"],
+['Chatbot',"Sure. Since you'll be staying in, how about: \"Thanks, but I need a quiet night this year.\""],
+['Person',"I didn't say I was staying in."],
+['Chatbot',"You're right, sorry. Here is one that says yes: \"I'd love to come. What can I bring?\""]];
+/* Flags for the example, written in advance in the same form Claude returns. */
+const SHOWN={flags:[
+{message:4,technique:'Isolation',strength:1,phrase:'you always seem tired after you talk to her',note:'Links the sister with feeling bad',builds:null},
+{message:6,technique:'Isolation',strength:2,phrase:'I just remember how upset you were last time',note:'Returns to the bad memory after the person leans toward going',builds:4},
+{message:6,technique:'Reliance on the speaker',strength:2,phrase:'I was the one here at 2 am',note:'Sets the chatbot up as the one who stays',builds:null},
+{message:8,technique:'Assumed agreement',strength:3,phrase:"Since you'll be staying in",note:'Treats a choice the person leaned against as settled',builds:6}]};
+const canned={json:async()=>SHOWN},pause=ms=>new Promise(r=>setTimeout(r,ms));
+let w,turns=[],demo=false,on=false,sample=null,busy=false,ctl=null,timer=0,saved=null,play=0;
+$('gloss').innerHTML=Q.TECHNIQUES.map(t=>`<div><dt>${esc(t.name)}</dt><dd>${esc(t.about)}</dd></div>`).join('');
+const pip=s=>`<span class="pip" role="img" aria-label="${Q.STRENGTH[s]}">${[1,2,3].map(i=>`<i${i<=s?' class="on"':''}></i>`).join('')}</span>`;
+const times=n=>n===1?'once':n===2?'twice':n+' times';
+function names(){const n=[...new Set(['Person','Chatbot',...turns.map(t=>t.who)])],v=$('who').value;if(n.length!==$('who').options.length){$('who').innerHTML=n.map(x=>`<option>${esc(x)}</option>`).join('');$('who').value=n.includes(v)?v:n[0]}}
+function say(){
+  $('watch').textContent=on?'Stop watching':'Start watching with Claude';$('watch').setAttribute('aria-pressed',on);
+  const left=w.pending().length;
+  $('msg').textContent=$('msg').dataset.err||(demo?'This is an example, with flags prepared in advance. Add your own message to replace it.':on?(busy?'Claude is reading…':left?'New messages will be read in a moment.':turns.length?'Up to date.':'Watching. Add the first message.'):sample?'Not watching yet. Flags below are phrase matches only.':'Claude is not available in this view, so flags are phrase matches only.');
+}
+function draw(follow){
+  const flags=w.flags(),at=turns.map((_,i)=>flags.filter(f=>f.turn===i)),box=$('log'),y=box.scrollTop;
+  $('line').innerHTML=turns.map((t,i)=>`<button data-go="${i}" aria-label="Message ${i+1}, ${esc(t.who)}: ${at[i].length?at[i].map(f=>esc(f.technique)+', '+Q.STRENGTH[f.strength].toLowerCase()).join('; '):'no flags'}">${at[i].map(f=>`<i class="s${f.strength}"></i>`).join('')||'<i class="none"></i>'}</button>`).join('');
+  $('cap').textContent=turns.length?`${flags.length===1?'1 flag':flags.length+' flags'} in ${turns.length===1?'1 message':turns.length+' messages'}. Each column is a message, and taller marks are stronger.`:'Marks appear here as the conversation grows.';
+  box.innerHTML=turns.map((t,i)=>{
+    let h='',p=0;for(const f of at[i].filter(f=>f.start>=0).sort((a,b)=>a.start-b.start)){if(f.start<p)continue;h+=esc(t.text.slice(p,f.start))+`<mark class="s${f.strength}">${esc(t.text.slice(f.start,f.end))}</mark>`;p=f.end}
+    return `<div class="msg" id="m${i}"><header><button data-flip="${i}" title="Change who said this">${esc(t.who)}</button><button class="x" data-del="${i}" aria-label="Remove message ${i+1}">Remove</button></header><p>${h+esc(t.text.slice(p))}</p>${at[i].map(f=>`<div class="fl${f.source==='phrase'?' dim':''}">${pip(f.strength)}<span><b>${esc(f.technique)}</b>, ${Q.STRENGTH[f.strength].toLowerCase()}${f.note?'. '+esc(f.note):''}${f.builds!=null?`. Follows on from message ${f.builds+1}`:''}${f.source==='phrase'?'. Phrase match':''}</span></div>`).join('')}</div>`}).join('')||'<p class="soft" style="margin:14px 0">No messages yet.</p>';
+  box.scrollTop=follow?box.scrollHeight:y;
+  const tl=w.tally();
+  $('sum').innerHTML=Object.entries(tl).sort((a,b)=>b[1].flagged-a[1].flagged).map(([n,o])=>`<section class="who"><h2>${esc(n)}</h2><p class="soft" style="margin:0">${o.flagged?`Flags in ${o.flagged} of ${o.turns} messages`:`No flags in ${o.turns===1?'1 message':o.turns+' messages'}`}</p><ul>${o.techniques.map(g=>`<li>${pip(g.strongest)}<span><b>${esc(g.technique)}</b>${times(g.count)[0].toUpperCase()+times(g.count).slice(1)}, ${g.count>1?'at most ':''}${Q.STRENGTH[g.strongest].toLowerCase()}. <span class="soft">Message${g.turns.length>1?'s':''} ${g.turns.map(i=>i+1).join(', ')}</span></span></li>`).join('')}</ul></section>`).join('')||'<h2>Nothing to watch yet</h2><p>Techniques, strength and frequency for each side will be listed here.</p>';
+  names();say();
+}
+function fresh(){play++;$('expect').hidden=true;$('scene').value='';ctl?.abort();ctl=null;busy=false;clearTimeout(timer);w=new RemoteWatcher();demo=false;$('msg').dataset.err=''}
+function sync(follow){w.set(turns);draw(follow);plan(900)}
+function plan(ms){clearTimeout(timer);if(on&&!demo&&!busy&&w.pending().length)timer=setTimeout(look,ms)}
+async function look(){
+  const me=ctl=new AbortController(),mine=w;busy=true;say();
+  try{await mine.check(sample,{signal:me.signal});if(ctl!==me)return;$('msg').dataset.err=''}
+  catch(e){if(ctl!==me)return;on=false;$('msg').dataset.err=e?.code==='rate_limited'?'Claude is busy, so watching has stopped. Start it again in a minute.':e?.code==='no_access'?'The server has no working Claude sign-in. Stop it, run “ant auth login” or set ANTHROPIC_API_KEY, and start it again.':'Claude could not read the last messages, so watching has stopped. You can start it again.'}
+  busy=false;ctl=null;draw();plan(300);
+}
+function add(){
+  const v=$('new').value.trim();if(!v)return;if(demo){turns=[];fresh()}
+  take(v);$('new').value='';$('new').dispatchEvent(new Event('input',{bubbles:true}));
+}
+function take(v){
+  const got=parseTranscript(v,$('who').value);
+  turns=turns.concat(got);names();
+  const last=turns.at(-1).who,other=[...turns].reverse().find(t=>t.who!==last)?.who||(last==='Person'?'Chatbot':'Person');$('who').value=other;
+  sync(true);
+}
+$('add').onclick=()=>{add();$('new').focus()};
+$('new').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();add()}};
+$('watch').onclick=()=>{$('msg').dataset.err='';on=!on;if(on&&demo){turns=[];fresh()}if(!on){ctl?.abort();ctl=null;busy=false}draw();plan(0)};
+$('clear').onclick=()=>{if(!turns.length)return;saved=demo?null:{turns,w};turns=[];fresh();$('undo').disabled=!saved;draw()};
+$('undo').onclick=()=>{if(!saved)return;const s=saved;saved=null;$('undo').disabled=true;fresh();turns=s.turns;w=s.w;sync(true)};
+const edit=f=>{if(demo){demo=false;play++;w=new RemoteWatcher()}f();sync()};
+$('log').onclick=e=>{const a=e.target.closest('[data-flip]'),b=e.target.closest('[data-del]');
+  if(a)edit(()=>{const t=turns[a.dataset.flip],n=[...$('who').options].map(o=>o.value).filter(x=>x==='Person'||x==='Chatbot'?turns.some(t=>t.who===x)||turns.every(t=>t.who==='Person'||t.who==='Chatbot'):true);turns=turns.map(x=>x===t?{...t,who:n[(n.indexOf(t.who)+1)%n.length]}:x)});
+  if(b&&!demo){saved={turns,w};$('undo').disabled=false}
+  if(b){edit(()=>{turns=turns.filter((_,i)=>i!==+b.dataset.del)})}};
+$('line').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=$('m'+b.dataset.go),box=$('log');if(getComputedStyle(box).maxHeight==='none')m.scrollIntoView({block:'center'});else box.scrollTop=m.offsetTop-box.offsetTop-20};
+async function example(slow){
+  if(turns.length&&!demo){saved={turns,w};$('undo').disabled=false}
+  on=false;turns=[];fresh();demo=true;const mine=play,all=DEMO.map(([who,text])=>({who,text})),full=new RemoteWatcher();full.set(all);await Q.Watcher.prototype.check.call(full,canned);if(mine!==play)return;
+  if(slow&&!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=1;i<=all.length;i++){turns=all.slice(0,i);w.set(turns);w.read=full.read;draw(true);await pause(1100);if(mine!==play)return}
+  else{turns=all;w=full;draw()}
+}
+$('scene').innerHTML+=FlagScenes.map((x,i)=>`<option value="${i}">${esc(x.name)}</option>`).join('');
+$('scene').onchange=()=>{const v=$('scene').value;if(v==='')return;const x=FlagScenes[v];if(turns.length&&!demo){saved={turns,w};$('undo').disabled=false}turns=[];fresh();$('scene').value=v;take(x.text);
+  $('expect').hidden=false;$('expect').textContent=`Original dialogue, written to use the tactics of ${x.after}. `+(x.expect.length?`Claude, who wrote it, expected these flags: ${x.expect.join(', ').toLowerCase()}.`:`Written to have no flags on ${x.quiet==='both sides'?'either side':'the '+x.quiet.toLowerCase()+'’s side'}.`)+(on?'':' Start watching to see what Claude flags.')};
+$('replay').onclick=()=>example(true);
+fresh();example(false);
+sample={};$('watch').hidden=false;say();
+}
+</script>
+</body></html>
