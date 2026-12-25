@@ -33,6 +33,7 @@ Open http://127.0.0.1:8787, press **Start watching with Claude**, and pick a tes
 | Curious, and fine with a terminal | The demo page above |
 | Checking saved chats | The command line tool |
 | Building an app or a chatbot | The JavaScript library |
+| Without a Claude account | [docs/WITHOUT_CLAUDE.md](docs/WITHOUT_CLAUDE.md): a white paper and how-to, with a local model example that needs no key |
 | Working in another language | The command line tool with `--json` |
 | Building the browser extension | [docs/BROWSER_EXTENSION.md](docs/BROWSER_EXTENSION.md) and the starter in `extension/` |
 | Building a voice version | [docs/VOICE_VERSION.md](docs/VOICE_VERSION.md) and the starter page at `/voice-starter` in the demo |
@@ -42,6 +43,7 @@ Open http://127.0.0.1:8787, press **Start watching with Claude**, and pick a tes
 ```sh
 node bin/cli.js chat.txt             # labelled lines: "Person: ..." and "Chatbot: ..."
 node bin/cli.js chat.txt --json
+node bin/cli.js chat.txt --local gemma4:e4b   # a model running in Ollama on your computer, no key needed
 node bin/cli.js chat.txt --phrases   # free and offline, but misses most subtle steering
 ```
 
@@ -65,7 +67,7 @@ watcher.tally();   // how often each side used each technique
 
 Run one `check` at a time. Keep it on a server or your own computer, because a key in a web page can be copied by anyone who opens it.
 
-The default model is `claude-opus-5-6`. Set `PERSUASION_MODEL` to use another Claude model, and `PERSUASION_EFFORT` (`low`, `medium` or `high`) to trade care for speed and cost. If Claude declines a text for safety reasons, the API may retry it on another Claude model. To try a different provider, pass any object with an async `json(prompt, {signal})` method in place of `createClaude()`.
+The default model is `claude-opus-5-6`. Set `PERSUASION_MODEL` to use another Claude model, and `PERSUASION_EFFORT` (`low`, `medium` or `high`) to trade care for speed and cost. If Claude declines a text for safety reasons, the API may retry it on another Claude model. To try a different provider, pass any object with an async `json(prompt, {signal})` method in place of `createClaude()`. For a model on your own computer, use `createLocal({model: "gemma4:e4b"})`.
 
 ## How well it works
 
@@ -78,6 +80,7 @@ More detail is in [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
 ## Privacy and fair use
 
 - Reading with Claude sends the conversation to Anthropic. The default model requires Anthropic to keep the data for 30 days. See [Anthropic's privacy information](https://privacy.claude.com).
+- With `--local`, the conversation goes only to the model server on your computer.
 - The demo server runs only on your computer. It does not store or log conversations.
 - Other people's words are in these conversations too. Get their agreement where you can, and check the law where you live before recording speech.
 - Do not use this to secretly monitor someone, or to judge, score or diagnose a person.

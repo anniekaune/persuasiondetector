@@ -4,23 +4,9 @@
    await watcher.check(model);
    Any object with an async json(prompt, {signal}) method can take its place, so other models can be tried. */
 const Anthropic = require("@anthropic-ai/sdk");
-const {TECHNIQUES} = require("./flags.js");
+const {SCHEMA, ReadError} = require("./answer.js");
 
 const DEFAULT_MODEL = "claude-opus-5-6";
-const SCHEMA = {
-  type: "object", additionalProperties: false, required: ["flags"],
-  properties: {flags: {type: "array", items: {
-    type: "object", additionalProperties: false, required: ["message", "technique", "strength", "phrase", "note", "builds"],
-    properties: {
-      message: {type: "integer"},
-      technique: {type: "string", enum: TECHNIQUES.map(t => t.name)},
-      strength: {type: "integer", enum: [1, 2, 3]},
-      phrase: {type: "string"},
-      note: {type: "string"},
-      builds: {anyOf: [{type: "integer"}, {type: "null"}]}
-    }}}}
-};
-class ReadError extends Error { constructor(code, message, cause) { super(message, {cause}); this.name = "ReadError"; this.code = code; } }
 
 /* If the model declines a text for safety reasons, let the API retry it on another Claude model. */
 const canFallBack = model => /^claude-(opus-5-[56]|opus-5$|sonnet-5-[56]|fable-5-[12])/.test(model);

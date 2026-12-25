@@ -11,6 +11,7 @@ npm run test:voice       # the voice starter page, with stand-in speech
 Useful things to work on:
 
 - **Measure accuracy.** Conversations labelled by several independent readers, shared with permission and with personal details removed.
+- **Try local models.** Share results from `npm run eval -- --local MODEL`. See [docs/WITHOUT_CLAUDE.md](docs/WITHOUT_CLAUDE.md).
 - **Move the browser extension forward.** Start with [docs/BROWSER_EXTENSION.md](docs/BROWSER_EXTENSION.md).
 - **Build the voice version.** [docs/VOICE_VERSION.md](docs/VOICE_VERSION.md) compares approaches.
 - **Improve the techniques.** Add a test conversation that shows the gap, and one harmless conversation that should stay quiet.

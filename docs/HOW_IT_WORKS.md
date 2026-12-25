@@ -5,6 +5,8 @@
 | `src/flags.js` | The detector: techniques, prompt, `Watcher`, frequency counts. Runs in Node and browsers. |
 | `src/persuasion-engine.js` | Offline phrase list. Gives provisional flags until Claude has read a message. |
 | `src/claude.js` | Connects to Claude with the official SDK. Server side only. |
+| `src/local.js` | Connects to a model running in Ollama instead. See [WITHOUT_CLAUDE.md](WITHOUT_CLAUDE.md). |
+| `src/answer.js` | The answer form and errors that every connector shares. |
 | `src/remote.js` | A `Watcher` for browsers that asks the local server to call Claude. |
 | `src/transcript.js` | Splits a labelled chat into messages. |
 | `demo/server.js` | Local server for the demo page and the extension. |
