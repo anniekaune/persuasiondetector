@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Voice starter</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f8e9e3);--paper:light-dark(#fff8f5,#2a201c);--soft:light-dark(#5c4d48,#cbb3aa);--line:light-dark(#d9b3a8,#574339);--teal:light-dark(#0d7680,#5cc3cc);--claret:light-dark(#990f3d,#ff7fa3);--on:light-dark(#fff,#1c1512);--m1:light-dark(#fbd3da,#4d2532);--m2:light-dark(#f5aabb,#70293f);--m3:light-dark(#ec7f9b,#96304f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}
+main{max-width:760px;margin:auto;padding:28px max(16px,4vw)}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.1;margin:0 0 6px}h2{font-size:20px;margin:24px 0 6px}p{margin:0 0 12px}
+button{font:600 15px/1.2 system-ui,Arial,sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:4px;cursor:pointer}
+button:hover{border-color:var(--ink)}button.main,button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}.note{font-size:14px;color:var(--soft)}a{color:var(--teal)}
+#log{background:var(--paper);border:1px solid var(--ink);border-radius:4px;padding:4px 16px;min-height:120px}
+.msg{border-bottom:1px solid var(--line);padding:12px 0}.msg:last-child{border:0}.msg p{margin:0;overflow-wrap:anywhere}.msg b{color:var(--teal)}.msg .flag{margin-top:6px;font-size:15px}.msg .flag b{color:var(--claret)}.live{color:var(--soft);font-style:italic}
+</style></head><body><main>
+<h1>Voice starter</h1>
+<p>A small starting point for developers who want to build the voice version. It turns speech into text and passes the words to the same detector. The <a href="https://github.com/anniekaune/persuasiondetector/blob/main/docs/VOICE_VERSION.md">voice guide</a> explains other approaches and what to build next.</p>
+<div class="row"><span id="whoLabel">Speaking now</span><span role="group" aria-labelledby="whoLabel" class="row" style="margin:0"><button data-who="Person" aria-pressed="true">Person</button><button data-who="Chatbot" aria-pressed="false">Chatbot</button></span></div>
+<div class="row"><button class="main" id="listen">Start listening</button><button id="clear">Clear</button><label id="localRow" hidden><input type="checkbox" id="local" checked> Turn speech into text on this device only</label></div>
+<p id="msg" role="status">Not listening.</p>
+<p class="note">Get everyone's agreement before you listen. Your browser may send the audio to its speech service unless the device-only option is on. The words go to Claude through the server on your computer, and are billed to your Claude API account.</p>
+<div id="log" aria-label="Conversation"></div>
+<h2>How often</h2><div id="sum"></div>
+</main>
+<script src="/src/persuasion-engine.js"></script><script src="/src/flags.js"></script><script src="/src/remote.js"></script><script src="/voice-starter.js"></script>
+</body></html>

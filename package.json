@@ -24,6 +24,7 @@
   "scripts": {
     "demo": "node demo/server.js",
     "test": "node --test test/*.test.js",
+    "test:voice": "node test/voice.browser.js",
     "test:extension": "npm run build:extension && node test/extension.browser.js",
     "build:extension": "node scripts/build-extension.js",
     "eval": "node scripts/eval-scenes.js",

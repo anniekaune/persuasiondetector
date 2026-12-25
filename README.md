@@ -29,6 +29,7 @@ Open http://127.0.0.1:8787, press **Start watching with Claude**, and pick a tes
 | Building an app or a chatbot | The JavaScript library |
 | Working in another language | The command line tool with `--json` |
 | Building the browser extension | [docs/BROWSER_EXTENSION.md](docs/BROWSER_EXTENSION.md) and the starter in `extension/` |
+| Building a voice version | [docs/VOICE_VERSION.md](docs/VOICE_VERSION.md) and the starter page at `/voice-starter` in the demo |
 
 ### Command line
 

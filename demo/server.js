@@ -7,6 +7,8 @@ const ROOT = path.join(__dirname, ".."), NAMES = new Set(TECHNIQUES.map(t => t.n
 const FILES = {
   "/": ["demo/public/index.html", "text/html"],
   "/practice-chat": ["demo/public/practice-chat.html", "text/html"],
+  "/voice-starter": ["demo/public/voice-starter.html", "text/html"],
+  "/voice-starter.js": ["demo/public/voice-starter.js", "text/javascript"],
   "/scenes.js": ["test/data/scenes.js", "text/javascript"],
   ...Object.fromEntries(["persuasion-engine", "flags", "transcript", "remote"].map(n => [`/src/${n}.js`, [`src/${n}.js`, "text/javascript"]]))
 };

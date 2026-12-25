@@ -9,7 +9,7 @@ async function start(t, model) {
   return ask;
 }
 test("serves the page and its scripts, and nothing else", async t => {
-  const ask = await start(t); for (const p of ["/", "/practice-chat", "/scenes.js", "/src/flags.js", "/src/remote.js"]) assert.equal((await ask(p, {method: "GET"})).status, 200, p);
+  const ask = await start(t); for (const p of ["/", "/practice-chat", "/voice-starter", "/voice-starter.js", "/scenes.js", "/src/flags.js", "/src/remote.js"]) assert.equal((await ask(p, {method: "GET"})).status, 200, p);
   for (const p of ["/package.json", "/src/claude.js", "/src/../package.json"]) assert.equal((await ask(p, {method: "GET"})).status, 404, p);
 });
 test("builds the prompt itself and passes on the flags", async t => {
