@@ -1,5 +1,12 @@
 # persuasiondetector
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org)
+![Status: Experimental](https://img.shields.io/badge/Status-Experimental-orange.svg)
+![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-339933.svg)
+![Claude API](https://img.shields.io/badge/Claude-API-D97757.svg)
+![Local AI: Ollama](https://img.shields.io/badge/Local_AI-Ollama-black.svg)
+[![GitHub Stars](https://img.shields.io/github/stars/anniekaune/persuasiondetector?style=social)](https://github.com)
+
 Follows a conversation as it happens and quietly flags wording that may be steering one side. It is made for chats between people and AI chatbots, and works on any written conversation in English.
 
 ## Why this exists
