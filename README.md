@@ -2,6 +2,12 @@
 
 Follows a conversation as it happens and quietly flags wording that may be steering one side. It is made for chats between people and AI chatbots, and works on any written conversation in English.
 
+## Why this exists
+
+The goal is awareness and AI safety. As AI chatbots grow more persuasive, it will get harder for people to notice when they are being steered. We need more tools that help everyone stay alert and protected. This is one of them, and it is open so that others can build on it.
+
+## What it shows
+
 Each flag names the technique, shows the words, and says how strong it is (faint, clear or strong) and how often it has come up. Both sides are watched the same way. There is no overall score, no diagnosis and no claim about anyone's intent. A flag means a line is worth a second look.
 
 > **Experimental.** The accuracy of Claude's flags has not been measured yet. Do not use them as evidence about a person.
